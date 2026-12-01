@@ -3,6 +3,7 @@ public class Questions {
     private String q;
    ArrayList<Integer> Points  = new ArrayList<String>();
     ArrayList<String> Answers = new ArrayList<String>();
+    
     public Questions(String q, String a, String b, String c, String d, int Ptsa, int Ptsb, int Ptsc, int Ptsd ){
         this.q = q; 
         Answers.add(a);
