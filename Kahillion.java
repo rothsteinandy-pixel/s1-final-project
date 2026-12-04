@@ -8,9 +8,11 @@ public class Kahillion extends JPanel implements MouseListener, MouseMotionListe
    ArrayList<Question>questions;
 	private int xClick=-9999;
 	private int yClick=-9999;
+	private int questioncounter;
+	private int TotalPoints;
     public Kahillion(ArrayList<Question>questions) {
         JFrame myFrame = new JFrame();      
-        myFrame.setSize (1000,1000 );
+        myFrame.setSize (500,500 );
         myFrame.add (this);
         myFrame.setVisible (true);
         this.questions = questions;     
@@ -27,7 +29,19 @@ public class Kahillion extends JPanel implements MouseListener, MouseMotionListe
 			g.fillRect(0,0,250,250);
 			g.setColor(Color.blue);
 			g.fillRect(250,0,250,250);
-			g.drawString(null, xClick, yClick);
+			Question current = this.questions.get(questioncounter);
+			
+			g.setColor(Color.black);
+			
+			g.drawString(current.Answers.get(0), 125,125 );
+			g.drawString(current.Answers.get(1), 375,125 );
+			g.drawString(current.Answers.get(2), 125,375 );
+			
+			g.drawString(current.Answers.get(3), 375,375 );
+			g.drawString("Total Points:" +TotalPoints+"", 20, 20);
+
+		
+
 	}
 	public void mouseDragged( MouseEvent event){
 	}
@@ -40,6 +54,8 @@ public class Kahillion extends JPanel implements MouseListener, MouseMotionListe
 		
 		xClick = event.getX();
 		yClick = event.getY();
+		questioncounter++;
+		response();
 		repaint();
 	}
 
@@ -55,4 +71,27 @@ public class Kahillion extends JPanel implements MouseListener, MouseMotionListe
 	
 	public void mouseExited (MouseEvent event) {
 	}
-}
+
+	public int response;
+
+	public void response() {
+		Question current = this.questions.get(questioncounter);
+		int x = -1;
+		if(xClick<250 && yClick<250)
+			x=0;
+		if(xClick>250 && xClick< 500&& yClick<250)
+			x=1;
+		if(xClick>250 && xClick< 500&& yClick>250 && yClick<500)
+			x= 3;
+		if(xClick<250 && yClick>250 && yClick<500)
+			x= 2;
+		int pt = current.Points.get(x);
+		TotalPoints += pt;
+		
+
+	}
+
+	
+
+	}
+
