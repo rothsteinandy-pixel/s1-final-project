@@ -12,7 +12,7 @@ public class Kahillion extends JPanel implements MouseListener, MouseMotionListe
 	private int TotalPoints;
     public Kahillion(ArrayList<Question>questions) {
         JFrame myFrame = new JFrame();      
-        myFrame.setSize (500,500 );
+        myFrame.setSize (550,550 );
         myFrame.add (this);
         myFrame.setVisible (true);
         this.questions = questions;     
@@ -22,23 +22,23 @@ public class Kahillion extends JPanel implements MouseListener, MouseMotionListe
     public void paintComponent(Graphics g){
 		Graphics2D g2d = (Graphics2D) g;
 		g.setColor(Color.yellow);
-			g.fillRect(0,250,250,250);
+			g.fillRect(0,300,250,250);
 			g.setColor(Color.green);
-			g.fillRect(250,250,250,250);
+			g.fillRect(250,300,250,250);
 			g.setColor(Color.red);
-			g.fillRect(0,0,250,250);
+			g.fillRect(0,50,250,250);
 			g.setColor(Color.blue);
-			g.fillRect(250,0,250,250);
+			g.fillRect(250,50,250,250);
 			Question current = this.questions.get(questioncounter);
 			
 			g.setColor(Color.black);
 			
-			g.drawString(current.Answers.get(0), 125,125 );
-			g.drawString(current.Answers.get(1), 375,125 );
-			g.drawString(current.Answers.get(2), 125,375 );
+			g.drawString(current.Answers.get(0), 125,175 );
+			g.drawString(current.Answers.get(1), 375,175 );
+			g.drawString(current.Answers.get(2), 125,425 );
 			
-			g.drawString(current.Answers.get(3), 375,375 );
-			g.drawString("Total Points:" +TotalPoints+"", 20, 20);
+			g.drawString(current.Answers.get(3), 375,425 );
+			g.drawString("Total Points:" +TotalPoints+"", 20, 40);
 
 		
 
@@ -77,13 +77,13 @@ public class Kahillion extends JPanel implements MouseListener, MouseMotionListe
 	public void response() {
 		Question current = this.questions.get(questioncounter);
 		int x = -1;
-		if(xClick<250 && yClick<250)
+		if(xClick<250 && yClick<300)
 			x=0;
-		if(xClick>250 && xClick< 500&& yClick<250)
+		if(xClick>250 && xClick< 550&& yClick<300)
 			x=1;
-		if(xClick>250 && xClick< 500&& yClick>250 && yClick<500)
+		if(xClick>250 && xClick< 500&& yClick>300 && yClick<550)
 			x= 3;
-		if(xClick<250 && yClick>250 && yClick<500)
+		if(xClick<250 && yClick>300 && yClick<550)
 			x= 2;
 		int pt = current.Points.get(x);
 		TotalPoints += pt;

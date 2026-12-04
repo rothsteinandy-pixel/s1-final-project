@@ -4,9 +4,9 @@ public class KahillionMain {
      public static void main(String[] args) {
         ArrayList<Question> questions = new ArrayList<>();
       
-       Question q = new Question("what is the rarest eye color", "one", 100, "two", 200, "three", 500, "four", 1000);
+       Question q = new Question("what is the rarest eye color", "1", 100, "2", 200, "3", 500, "4", 1000);
        Question q1 = new Question("what is the rarest eye color", "blkjkjkjhue", 100, "brown", 200, "hazel", 500, "green", 100);
-       Question q2 = new Question("what is the rarest eye color", "blue", 100, "brown", 200, "hazel", 500, "green", 1000);
+       Question q2 = new Question("what is the rarest eye color", "", 100, "brown", 200, "hazel", 500, "green", 1000);
        Question q3 = new Question("what is the rarest eye color", "blue", 100, "brown", 200, "hazel", 500, "green", 1000);
        Question q4 = new Question("what is the rarest eye color", "blue", 100, "brown", 200, "hazel", 500, "green", 1000);
        Question q5 = new Question("what is the rarest eye color", "blue", 100, "brown", 200, "hazel", 500, "green", 1000);
