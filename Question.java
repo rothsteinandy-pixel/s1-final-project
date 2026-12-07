@@ -16,6 +16,7 @@ public class Question {
         Points.add(Ptsc);
         Answers.add(d);
         Points.add(Ptsd);
+        Answers.add(q);
         
     }
 
@@ -48,5 +49,6 @@ public class Question {
     public int getPointsForChoice(int index) {
         return Points.get(index);
     }
+    
         
 }
