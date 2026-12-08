@@ -17,13 +17,14 @@ public class Question {
         Answers.add(d);
         Points.add(Ptsd);
         Answers.add(q);
+        ShuffleAnswers();
         
     }
 
     public void ShuffleAnswers(){
     int i = 0;
         while(i< Answers.size()){
-        int RandomIndex = (int)(Math.random()* Answers.size());
+        int RandomIndex = (int)(Math.random()* Points.size());
         
         
         String tempAnswer = Answers.get(i);
