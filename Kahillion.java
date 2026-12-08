@@ -67,8 +67,9 @@ else if(showQuestion==1){
 		
 		xClick = event.getX();
 		yClick = event.getY();
-		questioncounter++;
+		
 		response();
+		questioncounter++;
 		if(showQuestion==0)
 			showQuestion= 1;
 		if (showQuestion == 1)
