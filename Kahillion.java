@@ -11,51 +11,72 @@ public class Kahillion extends JPanel implements MouseListener, MouseMotionListe
 	private int showQuestion = 0;
 	private int questioncounter;
 	private int TotalPoints;
+	private boolean gameOver;
     public Kahillion(ArrayList<Question>questions) {
         JFrame myFrame = new JFrame();      
         myFrame.setSize (550,550 );
         myFrame.add (this);
 		this.questions = questions;  
         myFrame.setVisible (true);
-		waitABeat();
+		Timer revealAnswers = new Timer(1500, e -> {
+    showQuestion = 1;
+    repaint();
+});
+revealAnswers.setRepeats(false);
+revealAnswers.start();
            
         addMouseListener (this);
 		addMouseMotionListener(this);
     }
-    public void paintComponent(Graphics g){
-		Graphics2D g2d = (Graphics2D) g;
-		Question current = this.questions.get(questioncounter);
-		if(showQuestion == 0){
-		g.setColor(Color.BLACK);
-		g.drawString(current.Answers.get(4), 200, 240);
-		showQuestion=1;
-		}
-		
-else if(showQuestion==1){
-		g.setColor(Color.yellow);
-		
+  
+public void paintComponent(Graphics g) {
+    super.paintComponent(g);
 
-		g.fillRect(0,300,250,250);
-		g.setColor(Color.green);
-		g.fillRect(250,300,250,250);
-		g.setColor(Color.red);
-		g.fillRect(0,50,250,250);
-		g.setColor(Color.blue);
-		g.fillRect(250,50,250,250);
-			
-		g.setColor(Color.black);
-			
-			g.drawString(current.Answers.get(0), 125,175 );
-			g.drawString(current.Answers.get(1), 375,175 );
-			g.drawString(current.Answers.get(2), 125,425 );
-			
-			g.drawString(current.Answers.get(3), 375,425 );
-			g.drawString("Total Points:" +TotalPoints+"", 20, 40);
+    if (gameOver) {
+        g.setColor(Color.WHITE);
+        g.fillRect(0, 0, getWidth(), getHeight());
+        g.setColor(Color.BLACK);
+        g.drawString("Game over! Total Points: " + TotalPoints, 160, 275);
+        return;
+    }
+
+    Question current = this.questions.get(questioncounter);
+
+    if (showQuestion == 0) {
+        g.setColor(Color.BLACK);
+        drawCentered(g, current.Answers.get(4), 0, 0, getWidth(), getHeight());
+    } else if (showQuestion == 1) {
+        g.setColor(Color.YELLOW);
+        g.fillRect(0, 300, 250, 250);
+
+        g.setColor(Color.GREEN);
+        g.fillRect(250, 300, 250, 250);
+
+        g.setColor(Color.RED);
+        g.fillRect(0, 50, 250, 250);
+
+        g.setColor(Color.BLUE);
+        g.fillRect(250, 50, 250, 250);
+
+        g.setColor(Color.BLACK);
+        drawCentered(g, current.Answers.get(0), 0, 50, 250, 250);
+		drawCentered(g, current.Answers.get(1), 250, 50, 250, 250);
+		drawCentered(g, current.Answers.get(2), 0, 300, 250, 250);
+		drawCentered(g, current.Answers.get(3), 250, 300, 250, 250);
+        g.drawString("Total Points: " + TotalPoints, 20, 40);
+    }
+}
+private void drawCentered(Graphics g, String text, int boxX, int boxY,
+                          int boxWidth, int boxHeight) {
+    FontMetrics metrics = g.getFontMetrics();
+    int x = boxX + (boxWidth - metrics.stringWidth(text)) / 2;
+    int y = boxY + (boxHeight - metrics.getHeight()) / 2
+            + metrics.getAscent();
+
+    g.drawString(text, x, y);
 }
 
-		
-
-	}
+	
 	public void mouseDragged( MouseEvent event){
 	}
 	public void mouseMoved(MouseEvent event){
@@ -64,21 +85,28 @@ else if(showQuestion==1){
 		
 	}
     public void mouseClicked (MouseEvent event) {
-		
-		xClick = event.getX();
-		yClick = event.getY();
-		
-		response();
-		questioncounter++;
-		if(showQuestion==0)
-			showQuestion= 1;
-		if (showQuestion == 1)
-		showQuestion =1;
-		waitABeat();
-		if(showQuestion==0)
-			showQuestion= 1;
-		if (showQuestion == 1)
-			showQuestion= 1;
+		    if (showQuestion == 0 || gameOver) return;
+
+    xClick = event.getX();
+    yClick = event.getY();
+    response();
+
+    questioncounter++;
+    if (questioncounter >= questions.size()) {
+        gameOver = true;
+        repaint();
+        return;
+    }
+
+    showQuestion = 0;
+    repaint();
+
+    Timer revealAnswers = new Timer(1500, e -> {
+        showQuestion = 1;
+        repaint();
+    });
+    revealAnswers.setRepeats(false);
+    revealAnswers.start();
 
 	}
 
@@ -113,16 +141,10 @@ else if(showQuestion==1){
 		
 
 	}
-	 public void waitABeat(){
-        try {
-            Thread.sleep(1500); //milliseconds
-			repaint();
-        } catch(Exception e){
-        
-        }
+	
     }
 
 	
 
-	}
+	
 

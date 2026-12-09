@@ -1,4 +1,4 @@
-
+import java.util.Collections;
 import java.util.ArrayList;
 public class Question {
 
@@ -17,39 +17,18 @@ public class Question {
         Answers.add(d);
         Points.add(Ptsd);
         Answers.add(q);
-        ShuffleAnswers();
+        
         
     }
 
-    public void ShuffleAnswers(){
-    int i = 0;
-        while(i< Answers.size()){
-        int RandomIndex = (int)(Math.random()* Points.size());
-        
-        
-        String tempAnswer = Answers.get(i);
-        Answers.set(i, Answers.get(RandomIndex));
-        Answers.set(RandomIndex, tempAnswer);
-
-        
-        int tempPoints = Points.get(i);
-        Points.set(i, Points.get(RandomIndex));
-        Points.set(RandomIndex, tempPoints);
-        i++;
+   public void ShuffleAnswers() {
+    for (int i = Points.size() - 1; i > 0; i--) {
+        int randomIndex = (int) (Math.random() * (i + 1));
+        Collections.swap(Answers, i, randomIndex);
+        Collections.swap(Points, i, randomIndex);
     }
 }
 
-    public String getQuestion(){
-            return q;
-        }
 
-    public ArrayList<String> getAnswers(){
-        return Answers;
-            }
-        
-    public int getPointsForChoice(int index) {
-        return Points.get(index);
-    }
-    
         
 }
